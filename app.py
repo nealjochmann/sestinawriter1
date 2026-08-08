@@ -17,7 +17,8 @@ envoi_type = "Bishop" #TODO: make this configurable
 
 @app.route("/")
 def index():
-	if len(session["endwords"]) == 0:
+	if not session.get("endwords"):
+		session["endwords"] = []
 		session["ew_counter"] = 0
 		session["stanza_counter"] = 0
 		session["completed_sestina"] = []

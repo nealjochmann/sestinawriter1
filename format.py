@@ -1,4 +1,5 @@
-# Methods that write a stanza to a text file
+from flask import send_file
+import os
 
 
 def writeStanzaToFile(stanza, file):
@@ -16,10 +17,26 @@ def writeEnvoiToFile(envoi, file):
 	envoiLines = composeEnvoiLines(envoi)
 	writeStanzaToFile(envoiLines, file)
 
+def sendSestinaFile(file_to_be_sent):
+	return send_file(file_to_be_sent, mimetype="text/plain", download_name="sestina.txt", as_attachment=True)
+
 def writeSestinaToFile(sestina):
-	with open("sestina.txt", "w") as sf:
+	# get filename for temp file
+	sestinaFilename = "sestinas/sestina{}.txt"
+	counter = 0
+	while os.path.isfile(sestinaFilename.format(counter)):
+		counter += 1
+	sestinaFilename = sestinaFilename.format(counter)
+
+	# write sestina to temp file
+	with open(sestinaFilename, "w") as sf:
 		for s in sestina[0:6]:
 			writeStanzaToFile(s, sf)
 			sf.write('\n')
 		writeEnvoiToFile(sestina[6], sf)
-	sf.close()
+		sf.close()
+
+	# download the temp file
+	sendSestinaFile(sestinaFilename)
+
+	#TODO: cleanup

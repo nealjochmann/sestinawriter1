@@ -23,15 +23,29 @@
 		{{ endwords[lineindex] }}<br>
 	</endword-prompt>
 	{% if session.stanza_counter >= 6 %}
-		<form action="{{ url_for('downloadSestina') }}" method="get">
-			<button>Download your sestina</button>
-		</form>
-	{% endif %}
+    <button onclick="downloadSestina()">Download your sestina</button>
+    {% endif %}
 	{% for l in lines %}
 		{{ l }}<br>
 	{% endfor %}
 	{% for s in stanzas %}
 		{{ s }}<br>
 	{% endfor %}
+
+	<script>
+		function downloadSestina() {
+			const stanzas = {{stanzas | tojson }};
+			const text = stanzas.join('\n\n');
+			const blob = new Blob([text], {type: 'text/plain'});
+			const url = URL.createObjectURL(blob);
+
+			const link = document.createElement('a');
+			link.href = url;
+			link.download = 'sestina.txt';
+			link.click();
+
+			URL.revokeObjectURL(url);
+		}
+	</script>
 </body>
 </html>

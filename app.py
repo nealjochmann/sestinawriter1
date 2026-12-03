@@ -52,7 +52,13 @@ def writeSestina():
 		current_stanza = getEnvoiStanza(session["endwords"], envoi_type)
 	else:
 		current_stanza = ["Your sestina is complete!"]
-	return render_template("write.html", endwords=current_stanza, lines=lines, stanzas=session["completed_sestina"], lineindex=session["ew_counter"])
+	return render_template(
+		"write.html",
+		endwords=current_stanza,
+		lines=lines,
+		stanzas=session["completed_sestina"],
+		lineindex=session["ew_counter"]
+	)
 
 @app.route("/addline", methods=["POST"])
 def addLine():
@@ -68,10 +74,10 @@ def addLine():
 		session["ew_counter"] += 1
 	return redirect(url_for("writeSestina"))
 
-@app.route("/download", methods=["GET"])
-def downloadSestina():
-	writeSestinaToFile(session["completed_sestina"])
-	return redirect(url_for("writeSestina"))
+# @app.route("/download", methods=["GET"])
+# def downloadSestina():
+# 	writeSestinaToFile(session["completed_sestina"])
+# 	return redirect(url_for("writeSestina"))
 
 
 if __name__ == '__main__':

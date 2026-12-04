@@ -3,35 +3,44 @@
 <head>
 	<meta charset="UTF-8">
 	<title>Sestina in progress...</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='write.css') }}">
 </head>
 <body>
-	<form action="{{ url_for('index') }}" method="get">
-		<button>
-			Back
-		</button>
-	</form>
-	<h4>Write a sestina with your chosen words:</h4>
-	{% for w in session.endwords %}
-		"{{ w }}"{% if w == session.endwords[5] %}. {% elif w == session.endwords[4] %}, and {% else %}, {% endif %}
-	{% endfor %}
-	<form action="{{ url_for('addLine') }}" method="post">
-		<input type="text" name="line"autofocus="autofocus">
-			<button type="submit">Enter</button>
-		</input>
-	</form>
-	<endword-prompt style="color: green;">
-		{{ endwords[lineindex] }}<br>
-	</endword-prompt>
-	{% if session.stanza_counter >= 6 %}
-    <button onclick="downloadSestina()">Download your sestina</button>
-    {% endif %}
-	{% for l in lines %}
-		{{ l }}<br>
-	{% endfor %}
-	{% for s in stanzas %}
-		{{ s }}<br>
-	{% endfor %}
+	<div class="write-layout">
+		<div class="write-controls">
+			<form action="{{ url_for('index') }}" method="get">
+				<button>
+					Back
+				</button>
+			</form>
+			<h4>Your sestina's end words are:</h4>
+			{% for w in session.endwords %}
+				"{{ w }}"{% if w == session.endwords[5] %}. {% elif w == session.endwords[4] %}, and {% else %}, {% endif %}
+			{% endfor %}
+			<form action="{{ url_for('addLine') }}" method="post">
+				<br>
+				<input type="text" name="line"autofocus="autofocus">
+					<button type="submit">Enter</button>
+				</input>
+			</form>
+			<endword-prompt class="endword-prompt">
+				(write a line ending with the word "{{ endwords[lineindex] }}")<br>
+			</endword-prompt>
+			{% if session.stanza_counter >= 6 %}
+		    <button onclick="downloadSestina()">Download your sestina</button>
+		    {% endif %}
+		</div>
+		<div class="sestina-display">
+			{% for l in lines %}
+				{{ l }}<br>
+			{% endfor %}
+			{% for s in stanzas %}
+				{{ s }}<br>
+			{% endfor %}
+		</div>
+	</div>
 
+	<!-- downloadSestina() generates a temp download link and clicks it -->
 	<script>
 		function downloadSestina() {
 			const stanzas = {{stanzas | tojson }};

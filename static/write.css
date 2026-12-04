@@ -1,0 +1,21 @@
+body {
+	endword-prompt {
+		color: green;
+		font-style: italic;
+	}
+
+	.write-layout {
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+        align-items: flex-start;
+    }
+
+	.write-controls {
+	    width: 300px;
+	}
+
+	.sestina-display {
+	    flex: 1;
+	}
+}
